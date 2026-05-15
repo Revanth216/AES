@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AES Encryption & Decryption | V. Revanth</title>
+  
+  <link rel="icon" type="image/png" href="lock.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark">
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">🔐</div>
+        <span class="logo-text">AES PROJECT</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-section="home" onclick="showSection('home')">Home</button>
+        <button class="nav-btn" data-section="text" onclick="showSection('text')">Text</button>
+        <button class="nav-btn" data-section="image" onclick="showSection('image')">Image</button>
+        <button class="nav-btn" data-section="about" onclick="showSection('about')">About</button>
+        <span class="divider-vertical"></span>
+        <button class="nav-btn theme-toggle" id="theme-btn" onclick="toggleTheme()">☀️ Light mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    <section id="sec-home" class="section active">
+      <div class="hero">
+        <h1 style="font-size: 2.2rem; margin-bottom: 12px;">Text and Image Encryption Decryption Using AES Algorithm</h1>
+        <p style="font-size: 1.1rem; color: var(--primary); margin-bottom: 24px;">B.Tech Minor Project • Vaagdevi College of Engineering</p>
+        <p>A fast, secure, and client-side implementation of the Advanced Encryption Standard (AES) designed to protect sensitive text and digital image transmission from unauthorized access.</p>
+      </div>
+
+      <div class="home-cards">
+        <div class="card interactive" onclick="showSection('text')">
+          <div class="card-icon">📝</div>
+          <h2>Text Encryption</h2>
+          <p>Encrypt and decrypt messages using AES symmetric block ciphers with 128-bit or 256-bit keys. Outputs secure Base64 format.</p>
+        </div>
+        <div class="card interactive" onclick="showSection('image')">
+          <div class="card-icon">🖼️</div>
+          <h2>Image Encryption</h2>
+          <p>Overcome real-time data constraints by securely encrypting image files. Uses SHA-256 derived keys to generate safe .crypt files.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-text" class="section">
+      <div class="section-header">
+        <h2>Text Encryption</h2>
+        <p>AES-CBC • Base64 Output</p>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label>Secret Key <span class="req">*</span></label>
+          <div class="key-controls">
+            <label class="switch-wrap">
+              <input type="checkbox" id="use-default-key" onchange="toggleDefaultKey()" checked />
+              <span>Use default key: <code>1234123412341234</code></span>
+            </label>
+          </div>
+          <div class="input-wrap">
+            <input type="password" id="text-key" value="1234123412341234" maxlength="32" readonly />
+            <button class="icon-btn" onclick="toggleEye('text-key', this)">👁️</button>
+          </div>
+          <small id="key-len-display" class="status-text">16 chars (128-bit AES)</small>
+        </div>
+
+        <div class="field">
+          <label>Input Text</label>
+          <textarea id="text-input" placeholder="Enter plaintext or ciphertext here..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" onclick="textEncrypt()" id="btn-te">Encrypt</button>
+          <button class="btn btn-secondary" onclick="textDecrypt()" id="btn-td">Decrypt</button>
+          <button class="btn btn-outline" onclick="clearText()">Clear</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="output-header">
+          <label>Output</label>
+          <button class="btn btn-outline btn-sm" onclick="copyOutput()">Copy</button>
+        </div>
+        <div class="output-box" id="text-output">Output will appear here...</div>
+      </div>
+    </section>
+
+    <section id="sec-image" class="section">
+      <div class="section-header">
+        <h2>Image Encryption</h2>
+        <p>AES-CBC • SHA-256 Key Derivation</p>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label>Password <span class="req">*</span></label>
+          <div class="input-wrap">
+            <input type="password" id="img-pass" placeholder="Enter a strong password" />
+            <button class="icon-btn" onclick="toggleEye('img-pass', this)">👁️</button>
+          </div>
+        </div>
+
+        <div class="drop-zone" id="drop-zone" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
+          <input type="file" id="img-file" accept="image/*,.crypt" onchange="onFileSelect(event)" />
+          <div class="drop-icon">📁</div>
+          <h3 id="drop-title">Select or drop a file</h3>
+          <p id="drop-sub">JPG, PNG, GIF, or .crypt files</p>
+        </div>
+
+        <div class="actions" style="margin-top: 24px;">
+          <button class="btn btn-primary" onclick="imageEncrypt()" id="btn-ie">Encrypt Image</button>
+          <button class="btn btn-secondary" onclick="imageDecrypt()" id="btn-id">Decrypt File</button>
+          <button class="btn btn-outline" onclick="clearImage()">Clear</button>
+        </div>
+
+        <div id="download-area" class="download-area hidden">
+          <h3 id="dl-title">Success!</h3>
+          <p id="dl-desc">Your file is ready.</p>
+          <button class="btn btn-primary" onclick="triggerDownload()" id="dl-btn">Download</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-about" class="section">
+      <div class="section-header">
+        <h2>Project Information</h2>
+        <p>Academic Details & Algorithm Specifications</p>
+      </div>
+
+      <div class="card">
+        <div class="about-grid">
+          <div>
+            <h3>Academic Credentials</h3>
+            <p><strong>Submitted By:</strong> V. Revanth (HT No. 21641A05F6)<br>
+               <strong>Degree:</strong> B.Tech in Computer Science and Engineering (2024-2025)<br>
+               <strong>Guide:</strong> Dr. K. Rekhadevi (Associate Professor)<br>
+               <strong>Institution:</strong> Vaagdevi College of Engineering</p>
+          </div>
+          <div>
+            <h3>The Problem Statement</h3>
+            <p>Traditional encryption faces computational complexity and overhead issues with large datasets like images. This project implements AES to replace older algorithms (like DES), ensuring fast, real-time protection against unauthorized access during transmission and storage.</p>
+          </div>
+          <div>
+            <h3>AES Architecture</h3>
+            <p>AES is a symmetric block cipher that processes data in a single 128-bit block. The processing is carried out in distinct rounds dependent on key length: <strong>10 rounds</strong> (16-byte key), <strong>12 rounds</strong> (24-byte key), or <strong>14 rounds</strong> (32-byte key).</p>
+          </div>
+          <div>
+            <h3>Cryptographic Transformations</h3>
+            <p>Encryption rounds utilize four functions: <code>Substitution Bytes</code>, <code>ShiftRows</code>, <code>MixColumns</code>, and <code>AddRoundKey</code>. The final round excludes MixColumns. Decryption reverses this process entirely to recover the original data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Developed by V. Revanth • Vaagdevi College of Engineering • Dept. of CSE</p>
+  </footer>
+
+  <div id="toasts" class="toast-container"></div>
+  <script src="script.js"></script>
+</body>
+</html>
