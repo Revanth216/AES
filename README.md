@@ -1,2 +1,2 @@
 # AES
-A secure, 100% client-side web application for encrypting and decrypting text and images using the AES algorithm and Web Crypto API.
+A fast and secure web-based cryptographic tool built to protect sensitive data. This project implements the Advanced Encryption Standard (AES-CBC) to encrypt plaintext into Base64 format and secure image files into password-protected .crypt binaries. Built entirely with HTML, CSS, and JavaScript, it utilizes the browser's native Web Crypto API to ensure that all encryption and decryption processes happen 100% client-side with zero server transmission.
